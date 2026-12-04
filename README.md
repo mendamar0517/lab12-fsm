@@ -77,3 +77,39 @@ stateDiagram-v2
 | I2 | `state == SOLD_OUT  <=>  gumballs == 0` |
 | I3 | `hasCoin == true    <=>  state == READY` |
 
+
+---
+
+## Хэсэг B: Шилжилтийн 100% хамралттай тестүүд
+
+Файл: `src/test/java/mn/edu/must/sqat/GumballMachineTest.java`. Шилжилт бүрд нэг тусдаа тест; тест бүр (1) тухайн эх төлөвт хүргэх богино бэлтгэл (`idle(n)`, `ready(n)`, `soldOut()` туслахууд), (2) event-ийн дуудалт, (3) очих төлөв, буцаах утга, `gumballs` ба `dispensed`-ийн assert-аас бүрдэнэ.
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|----------|-------|-------|------------|-------------|
+| S1 | [*] | `new GumballMachine(n)` | n > 0 | IDLE | `s1_init_positive_toIdle` |
+| S2 | [*] | `new GumballMachine(n)` | n == 0 | SOLD_OUT | `s2_init_zero_toSoldOut` |
+| T1 | IDLE | `insertCoin` | — | READY (true) | `t01_idle_insertCoin_toReady` |
+| T2 | IDLE | `ejectCoin` | — | IDLE (false) | `t02_idle_ejectCoin_ignored` |
+| T3 | IDLE | `turnCrank` | — | IDLE (false) | `t03_idle_turnCrank_ignored` |
+| T4 | IDLE | `refill(n)` | n > 0 | IDLE (true) | `t04_idle_refill_staysIdle` |
+| T5 | READY | `insertCoin` | — | READY (false) | `t05_ready_insertCoin_ignored` |
+| T6 | READY | `ejectCoin` | — | IDLE (true) | `t06_ready_ejectCoin_toIdle` |
+| T7 | READY | `turnCrank` | gumballs > 1 | IDLE (true) | `t07_ready_turnCrank_manyLeft_toIdle` |
+| T8 | READY | `turnCrank` | gumballs == 1 | SOLD_OUT (true) | `t08_ready_turnCrank_lastOne_toSoldOut` |
+| T9 | READY | `refill(n)` | n > 0 | READY (true) | `t09_ready_refill_staysReady` |
+| T10 | SOLD_OUT | `insertCoin` | — | SOLD_OUT (false) | `t10_soldOut_insertCoin_rejected` |
+| T11 | SOLD_OUT | `ejectCoin` | — | SOLD_OUT (false) | `t11_soldOut_ejectCoin_ignored` |
+| T12 | SOLD_OUT | `turnCrank` | — | SOLD_OUT (false) | `t12_soldOut_turnCrank_ignored` |
+| T13 | SOLD_OUT | `refill(n)` | n > 0 | IDLE (true) | `t13_soldOut_refill_toIdle` |
+| R0 | дурын | `refill(n)` | n ≤ 0 | өөрчлөлтгүй (false) | `r0_refill_nonPositive_noChange` |
+
+Шилжилтийн хамралт: 13/13 + эхлэлийн 2/2 = **100%** (нэмээд R0).
+
+```
+mvn clean test 2>&1 | tee results/mvn-test-B.txt
+```
+
+`results/mvn-test-B.txt`-ийн дүн: **Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS**. Бүх тест ногоон, алдаа энэ шатанд «харагдсангүй».
+
+**Юу батлав / юу батлаж чадахгүй вэ.** Ногоон 16 тест нь спецификацийн шилжилт бүр нэг төлөөлөх эх төлөвөөс (жишээ нь READY-д 3 эсвэл 1 бохьтой) зөв очих төлөв, буцаах утга, `gumballs`/`dispensed`-ийг өгч байгааг баталж байна. Харин эдгээр нь (1) зөвхөн assert хийсэн талбаруудыг шалгадаг — `hasCoin`-ийг аль ч тестэд шалгаагүй; (2) шилжилт бүрийг ганц удаа, тусад нь шалгадаг тул шилжилтүүдийн ДАРААЛЛААС үүсэх төлөвийг шалгахгүй; (3) I1–I3 инвариант хүрч болох БҮХ төлөвт үнэн гэдгийг огт баталдаггүй. Шилжилтийн 100% хамралт нь «шилжилт бүрийг нэг удаа гүйлгэсэн» гэсэн үг болохоос «алдаагүй» гэсэн үг биш.
+

@@ -1,0 +1,43 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< mn.edu.must.sqat:lab12-fsm >---------------------
+[INFO] Building lab12-fsm 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ lab12-fsm ---
+[INFO] Deleting /Users/mendamar/Documents/4A/F.CSA313-Чанарын баталгаа ба туршилт/lab/lab12-fsm/target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ lab12-fsm ---
+[INFO] skip non existing resourceDirectory /Users/mendamar/Documents/4A/F.CSA313-Чанарын баталгаа ба туршилт/lab/lab12-fsm/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ lab12-fsm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ lab12-fsm ---
+[INFO] skip non existing resourceDirectory /Users/mendamar/Documents/4A/F.CSA313-Чанарын баталгаа ба туршилт/lab/lab12-fsm/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab12-fsm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lab12-fsm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running mn.edu.must.sqat.GumballMachineTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in mn.edu.must.sqat.GumballMachineTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.227 s
+[INFO] Finished at: 2026-12-04T15:19:58+08:00
+[INFO] ------------------------------------------------------------------------
