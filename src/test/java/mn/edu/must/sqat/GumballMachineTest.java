@@ -214,4 +214,18 @@ class GumballMachineTest {
         assertEquals(State.SOLD_OUT, s.getState());
         assertEquals(0, s.getGumballs());
     }
+
+    // ---------- Хэсэг D: регресс тест (checker-ийн сөрөг жишээ) ----------
+
+    @Test
+    @DisplayName("REG: new(1) -> insertCoin -> turnCrank : SOLD_OUT болоход hasCoin=false байх (I3)")
+    void regression_lastGumball_mustClearCoin() {
+        // Сөрөг жишээ: эхний бохь=1, [insertCoin, turnCrank]
+        GumballMachine m = new GumballMachine(1);
+        assertTrue(m.insertCoin());
+        assertTrue(m.turnCrank());
+        assertEquals(State.SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertFalse(m.hasCoin(), "I3 зөрчигдлөө: SOLD_OUT төлөвт hasCoin=true үлдсэн");
+    }
 }

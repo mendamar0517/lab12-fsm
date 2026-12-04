@@ -150,3 +150,31 @@ mvn test -Dtest=ExplorerTest 2>&1 | tee results/checker-bug.txt
 
 **Хэсэг B яагаад алдсан бэ.** Энэ дараалал яг T8 тест (`t08_ready_turnCrank_lastOne_toSoldOut`)-ийн бэлтгэл ба event-тэй ижил: `new(1) → insertCoin → turnCrank`. Тест нь очих төлөв (SOLD_OUT), буцаах утга (true), `gumballs == 0`, `dispensed == 1`-ийг шалгасан — бүгд зөв тул ногоон гарсан. Алдаа зөвхөн assert хийгээгүй `hasCoin` талбарт байгаа учир тест шилжилтийг «гүйлгэсэн» ч алдааг «хараагүй». Цаашлаад энэ алдаа нийтийн буцаах утгуудаар ажиглагдахгүй: жишээ нь `new(1) → insertCoin → turnCrank → refill(2)` дараа машин IDLE, `hasCoin=true` болох ч `insertCoin()` нь `state`-ийг л шалгадаг тул ердийнх шиг ажилладаг. Тиймээс шилжилтийн тест (гаралтыг шалгадаг) алдсан, харин инвариант шалгагч (бүх төлөвийн дотоод уялдааг шалгадаг) 4095-аас 196 зөрчилтэй дарааллыг олсон.
 
+
+---
+
+## Хэсэг D: Алдааг засах ба дахин баталгаажуулах
+
+**Алдааны шинжилгээ.** Сөрөг жишээний дагуу `turnCrank()`-ийн `else` салбарт (бохь 0 болох үед) `hasCoin = false` мартагдсан: `hasCoin` талбар SOLD_OUT төлөвт «мартагдсан» байна. `if (gumballs > 0)` салбарт л зоосыг цэвэрлэж байсан.
+
+**D1 — регресс тест (засварын өмнө УЛААН).** Сөрөг жишээг `GumballMachineTest`-д энгийн JUnit тест болгон нэмсэн:
+
+```java
+@Test
+@DisplayName("REG: new(1) -> insertCoin -> turnCrank : SOLD_OUT болоход hasCoin=false байх (I3)")
+void regression_lastGumball_mustClearCoin() {
+    GumballMachine m = new GumballMachine(1);
+    assertTrue(m.insertCoin());
+    assertTrue(m.turnCrank());
+    assertEquals(State.SOLD_OUT, m.getState());
+    assertEquals(0, m.getGumballs());
+    assertFalse(m.hasCoin(), "I3 зөрчигдлөө: SOLD_OUT төлөвт hasCoin=true үлдсэн");
+}
+```
+
+```
+mvn test -Dtest=GumballMachineTest 2>&1 | tee results/mvn-test-regression-red.txt
+```
+
+`results/mvn-test-regression-red.txt`: **Tests run: 17, Failures: 1** — унасан нь `regression_lastGumball_mustClearCoin` (BUILD FAILURE).
+
