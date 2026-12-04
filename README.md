@@ -28,6 +28,7 @@ lab12-fsm/
 ├── .gitignore
 ├── pom.xml
 ├── README.md
+├── fsm.mmd                       # Хэсэг A-гийн FSM диаграм (тусдаа Mermaid файл)
 ├── results/                      # бүх ажиллуулалтын бүтэн текст гаралт (tee)
 │   ├── mvn-test-B.txt
 │   ├── checker-bug.txt
@@ -46,6 +47,8 @@ lab12-fsm/
 ## Хэсэг A: FSM (Mermaid stateDiagram)
 
 Диаграм нь кодын толгой дахь **спецификацийг** (машин юу хийх ЁСТОЙ) дүрсэлнэ. Шошго нь лекцийн `event [guard] / activity (буцаах утга)` хэлбэртэй. Нийт **13 шилжилт** (IDLE 4, READY 5, SOLD_OUT 4) + **эхлэлийн 2**; READY + turnCrank нь guard-аараа хоёр өөр шилжилт (T7, T8) болно. Үл тоомсорлогдох шилжилтүүд нь өөр рүүгээ буцах нум (self-loop) байдлаар орсон.
+
+Ижил диаграм тусдаа [`fsm.mmd`](fsm.mmd) файлд байгаа (VS Code-ийн Mermaid extension-ээр preview хийнэ). README доторх блок ба `fsm.mmd` нь агуулгаараа ижил.
 
 ```mermaid
 stateDiagram-v2

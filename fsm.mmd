@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> IDLE : new GumballMachine(n) [n > 0]
+    [*] --> SOLD_OUT : new GumballMachine(n) [n == 0]
+    IDLE --> READY : T1 insertCoin / hasCoin=true (true)
+    IDLE --> IDLE : T2 ejectCoin / үл тоомсорлоно (false)
+    IDLE --> IDLE : T3 turnCrank / үл тоомсорлоно (false)
+    IDLE --> IDLE : T4 refill(n) [n > 0] / gumballs+=n (true)
+    READY --> READY : T5 insertCoin / илүү зоосыг буцаана (false)
+    READY --> IDLE : T6 ejectCoin / зоос буцаана, hasCoin=false (true)
+    READY --> IDLE : T7 turnCrank [gumballs > 1] / бохь гаргана, hasCoin=false (true)
+    READY --> SOLD_OUT : T8 turnCrank [gumballs == 1] / бохь гаргана, hasCoin=false (true)
+    READY --> READY : T9 refill(n) [n > 0] / gumballs+=n (true)
+    SOLD_OUT --> SOLD_OUT : T10 insertCoin / зоосыг шууд буцаана (false)
+    SOLD_OUT --> SOLD_OUT : T11 ejectCoin / үл тоомсорлоно (false)
+    SOLD_OUT --> SOLD_OUT : T12 turnCrank / үл тоомсорлоно (false)
+    SOLD_OUT --> IDLE : T13 refill(n) [n > 0] / gumballs+=n (true)
+    note right of SOLD_OUT
+        refill(n) [n ≤ 0] дурын төлөвт өөрчлөлтгүй (false)
+    end note
